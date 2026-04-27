@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Document</title>
+
+    <!-- fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+NO&family=Roboto:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  </head>
+
+  <script>
+// ===== 1. FORMULARIO A WHATSAPP =====
+const form = document.querySelector(".formulario");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nombre = form.querySelector('input[type="text"]').value.trim();
+  const email = form.querySelector('input[type="email"]').value.trim();
+  const mensaje = form.querySelector("textarea").value.trim();
+
+  if (!nombre || !email || !mensaje) {
+    alert("Por favor completa todos los campos");
+    return;
+  }
+
+  const numero = "+18293286527"; // 🔥 CAMBIA POR TU NÚMERO
+
+  const texto = `Hola, soy ${nombre}%0AEmail: ${email}%0AMensaje: ${mensaje}`;
+  const url = `https://wa.me/${numero}?text=${texto}`;
+
+  window.open(url, "_blank");
+});
+
+
+// ===== 2. SCROLL SUAVE =====
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const destino = document.querySelector(this.getAttribute("href"));
+
+    if (destino) {
+      destino.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+  });
+});
+
+
+// ===== 3. ANIMACIÓN AL HACER SCROLL =====
+const elementos = document.querySelectorAll(".about, .contacto, .caja1");
+
+const mostrarElemento = () => {
+  const trigger = window.innerHeight * 0.8;
+
+  elementos.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+
+    if (top < trigger) {
+      el.style.opacity = "1";
+      el.style.transform = "translateY(0)";
+    }
+  });
+};
+
+// estado inicial
+elementos.forEach(el => {
+  el.style.opacity = "0";
+  el.style.transform = "translateY(50px)";
+  el.style.transition = "all 0.6s ease";
+});
+
+window.addEventListener("scroll", mostrarElemento);
+</script>
+
+  <body>
+    <nav class="nav-menu">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contacto">Contact</a></li>
+      </ul>
+      <!-- <figure>
+       <img class="image" src="/chicca-hincada.png" alt="">
+
+    </figure> -->
+    </nav>
+
+    <!-- <figure class="chica">
+      <img src="/chicca-hincada.png" alt="chica-en-el-gym" />
+    </figure>
+
+    <figure class="chica1">
+      <img src="/chicca-hincada.png" alt="chica-en-el-gym" />
+    </figure> -->
+
+    <section class="section">
+       <figure class="chica">
+      <img src="/chicca-hincada.png" alt="chica-en-el-gym" />
+    </figure>
+
+    <figure class="chica1">
+      <img src="/chicca-hincada.png" alt="chica-en-el-gym" />
+    </figure>
+
+     
+      <h2>EN MYGYM</h2>
+      <p>El primer mes es grati</p>
+      <p class="contenedor">
+        aprovecha esta oferta que te brinda mygym y forma para de nuestra
+        familia, donde aprenderas a formar tu cuerpo a tu gusto.
+      </p>
+
+      <button class="btn">Reservar Ahora</button>
+    </section>
+
+    <section class="about" id="about">
+      <h3 class="h3">ABOUT</h3>
+      <h1>Tu cuerpo sonado para este verano</h1>
+      <p class="parrafo">
+        En mygym nos diferenciamos por ofrecer un entorno único donde puedes
+        alcanzar tus metas de fitness con la ayuda de nuestros expertos.
+      </p>
+
+      <div class="caja">
+        <div class="caja1">
+          <img
+            src="https://i.pinimg.com/1200x/f7/f4/2c/f7f42c6216858d895306580753290bc9.jpg"
+            alt="Alberto"
+            srcset=""
+          />
+
+          <h4>Alberto García</h4>
+          <p>Entrenador personal</p>
+        </div>
+        <div class="caja1">
+          <img
+            src="https://i.pinimg.com/736x/26/86/05/268605c94bd7d12df945c1cf95270a6a.jpg"
+            alt="johan"
+            srcset=""
+          />
+
+          <h4>Johan López</h4>
+          <p>Fitness Coach</p>
+        </div>
+        <div class="caja1">
+          <img
+            src="https://i.pinimg.com/736x/8d/20/6b/8d206b9b81020b82af726b705a69dd1d.jpg"
+            alt="maria"
+            srcset=""
+          />
+          <h4>Maria Rodríguez</h4>
+          <p>Nutricionista</p>
+        </div>
+      </div>
+    </section>
+          <!-- contacto -->
+    <section class="contacto" id="contacto">
+      <h3 class="h3">CONTACTO</h3>
+      <h1>Contáctanos</h1>
+      <p class="parrafo">
+        Si tienes alguna pregunta o deseas obtener más información sobre nuestros
+        servicios, no dudes en contactarnos. Estamos aquí para ayudarte a
+        alcanzar tus objetivos de fitness.
+      </p>
+         <!-- formulario -->
+          
+      <!-- <form class="formulario">
+       <h3>Envíanos un mensaje</h3>
+        <input type="text" placeholder="Nombre" required />
+        <input type="email" placeholder="Correo electrónico" required />
+        <textarea placeholder="Mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+    </form> -->
+
+    <form class="formulario">
+  <h3>Envíanos un mensaje</h3>
+  <input type="text" placeholder="Nombre" required />
+  <input type="email" placeholder="Correo electrónico" required />
+  <textarea placeholder="Mensaje" required></textarea>
+  <button type="submit">Enviar</button>
+</form>
+    </section>
+
+    <footer class="foot">
+      <p>&copy; 2023 MyGym. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
